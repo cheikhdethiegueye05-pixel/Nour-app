@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#073f32">
+
+<title>NOUR - Mon compagnon spirituel</title>
+
+<style>
+
+body{margin:0;background:#062d25;color:white;font-family:Arial,sans-serif;padding:20px}
+
+header{text-align:center;color:#e4c477;font-size:30px;font-weight:bold;margin:25px}
+
+h2{color:#e4c477}
+
+.card{background:#104a3a;border:1px solid #39745c;border-radius:16px;padding:17px;margin:15px 0}
+
+.muted{color:#c1d6cc;font-size:14px}
+
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+
+.prayer{background:#073629;text-align:center;padding:10px 2px;border-radius:10px}
+
+.prayer b{display:block;font-size:12px}
+
+.prayer span{color:#e4c477}
+
+input{width:90%;padding:12px;border-radius:9px;border:1px solid #e4c477;background:#062d25;color:white;margin:8px 0}
+
+button{padding:9px;border:1px solid #e4c477;border-radius:9px;background:#073629;color:#e4c477;margin:3px}
+
+.active{background:#e4c477;color:#073629}
+
+.row{display:flex;justify-content:space-between;align-items:center;gap:5px;border-bottom:1px solid #39745c;padding:9px 0;flex-wrap:wrap}
+
+</style>
+
+</head>
+
+<body>
+
+<header>☾ NOUR</header>
+
+<p style="text-align:center;color:#e4c477">مَرْحَبًا بِكَ</p>
+
+<h2 id="welcome" style="text-align:center">Mon compagnon spirituel</h2>
+
+<p class="muted" style="text-align:center">Sébikotane · Sénégal</p>
+
+<div class="card">
+
+<h2>🕌 Horaires de prière</h2>
+
+<p class="muted">Horaires locaux à intégrer après vérification.</p>
+
+<div class="grid">
+
+<div class="prayer"><b>Fajr</b><span>—</span></div>
+
+<div class="prayer"><b>Dhuhr</b><span>—</span></div>
+
+<div class="prayer"><b>Asr</b><span>—</span></div>
+
+<div class="prayer"><b>Maghrib</b><span>—</span></div>
+
+<div class="prayer"><b>Isha</b><span>—</span></div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Mon profil</h2>
+
+<input id="name" placeholder="Ton prénom ou nom d'affichage">
+
+<button onclick="saveName()">Enregistrer</button>
+
+<p class="muted">Ton nom reste sur cet appareil.</p>
+
+</div>
+
+<div class="card">
+
+<h2>📖 Le Saint Coran</h2>
+
+<p>Lecture en arabe et traduction française : à intégrer.</p>
+
+</div>
+
+<div class="card">
+
+<h2>🤲 Invocations</h2>
+
+<p>Adhkar du matin et du soir : à intégrer.</p>
+
+</div>
+
+<div class="card">
+
+<h2>✨ Rappel spirituel</h2>
+
+<p>وَاذْكُرُوا اللَّهَ كَثِيرًا</p>
+
+<p>« Et invoquez Allah abondamment. »</p>
+
+<p class="muted">Coran, 62:10</p>
+
+</div>
+
+<div class="card">
+
+<h2>📅 Mon journal de prières</h2>
+
+<p class="muted">Un suivi personnel, sans jugement.</p>
+
+<div id="journal"></div>
+
+</div>
+
+<script>
+
+const prayers=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+
+const day=new Date().toLocaleDateString("en-CA");
+
+const key="nour-journal-"+day;
+
+let data=JSON.parse(localStorage.getItem(key)||"{}");
+
+function saveName(){
+
+let n=document.getElementById("name").value.trim();
+
+localStorage.setItem("nour-name",n);
+
+welcome.textContent=n?"Bienvenue, "+n:"Mon compagnon spirituel";
+
+}
+
+let saved=localStorage.getItem("nour-name")||"";
+
+document.getElementById("name").value=saved;
+
+if(saved)welcome.textContent="Bienvenue, "+saved;
+
+function render(){
+
+journal.innerHTML=prayers.map(p=>`
+
+<div class="row"><b>${p}</b>
+
+<div>
+
+<button class="${data[p]==='time'?'active':''}" onclick="setStatus('${p}','time')">À l'heure</button>
+
+<button class="${data[p]==='later'?'active':''}" onclick="setStatus('${p}','later')">Plus tard</button>
+
+</div></div>`).join("");
+
+}
+
+function setStatus(p,v){
+
+data[p]=v;
+
+localStorage.setItem(key,JSON.stringify(data));
+
+render();
+
+}
+
+render();
+
+</script>
+
+</body>
+
+</html>
