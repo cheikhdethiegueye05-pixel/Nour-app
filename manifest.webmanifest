@@ -1,0 +1,11 @@
+
+{
+  "name": "NOUR - Mon compagnon spirituel",
+  "short_name": "NOUR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#062d25",
+  "theme_color": "#073f32",
+  "lang": "fr"
+}
